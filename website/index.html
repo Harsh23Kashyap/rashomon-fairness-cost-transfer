@@ -49,8 +49,8 @@
       <section id="ledger-app" class="app-section" aria-labelledby="app-title">
         <h2 id="app-title">Seed ledger: inspect one re-estimate, compare it with another, export the record</h2>
         <div class="controls">
-          <label>Seed to inspect <select id="seed"></select></label>
-          <label>Compare with <select id="compare"></select></label>
+          <div class="selector-field"><label for="seed">Seed to inspect</label><select id="seed"></select></div>
+          <div class="selector-field"><label for="compare">Compare with</label><select id="compare"></select></div>
           <div class="play">
             <button id="play" type="button">Walk all seeds</button>
             <button id="pause" type="button">Pause</button>
@@ -103,5 +103,6 @@
     <p>An independent study of "Be Intentional About Fairness!: Fairness, Size, and Multiplicity in the Rashomon Set"; not affiliated with or endorsed by its authors.</p>
   </footer>
   <script type="module" src="/src/main.ts"></script>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/rashomon-fairness-cost-transfer">Source and supplied research evidence</a></p>
 </body>
 </html>

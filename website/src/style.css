@@ -102,3 +102,5 @@ details p { padding-bottom: 8px; }
 
 footer { border-top: 1px solid var(--hair); padding-top: 16px; padding-bottom: 32px; color: var(--muted); font-size: 0.875rem; }
 footer p { margin: 0 0 4px; }
+
+.selector-field { display: flex; flex-direction: column; gap: 4px; }
