@@ -1,0 +1,11 @@
+{
+ "label": "amendment-1",
+ "sealed_at": "2026-12-05T18:23:45+0530",
+ "files": {
+  "AMENDMENT-1.md": "e823b172949abbaf6bae2d4177c7fa002af61895e0bc01930ebbc3aa94c68da7",
+  "scripts/receipt_a1.py": "576baa9cd53002dd464eadd44081d5f7c601419b94028f7f7d57c0c1340d6751",
+  "scripts/run_extension_a1.py": "a8fedda1f1f39717cf2433fb8b68b4e2a53afdfab4bac057777930716fc665e0",
+  "src/paths.py": "50ac27c95c40dcc6de0a760ee415a751d9d99486e40f99a5fa9dda55011647f1",
+  "tests/conftest.py": "46d0bd5f58dcb8a21f095a2f402605111399115974971da97220daeebe5eaca0"
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "label": "clean rerun",
+ "environment": "existing locked environment (environment/.venv from uv.lock, Python 3.13.14, numpy 2.3.5, scikit-learn 1.7.2), no new build; PYTHONDONTWRITEBYTECODE=1, python -B, PYTHONNOUSERSITE=1. rerun-1 could still read the stale src/__pycache__/rashomon.cpython-313.pyc written on 2026-12-05 16:56 (-B blocks writing only), so rerun-2 also set PYTHONPYCACHEPREFIX and -X pycache_prefix to an empty /tmp directory, which bypasses that cache; no .pyc was written there. The runner has no data or model caches; german.data hash is checked by the runner.",
+ "reference": "results/extension-1",
+ "runs": [
+  "results/rerun-1",
+  "results/rerun-2"
+ ],
+ "commands": [
+  "cd ../../toolkit && python3 -m prt heavy -- /usr/bin/env PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 ./environment/.venv/bin/python -B ./scripts/receipt.py ./results/rerun-1.receipt.json.gz -- ./environment/.venv/bin/python -B ./scripts/run_extension.py ./results/rerun-1",
+  "cd ../../toolkit && python3 -m prt heavy -- /usr/bin/env PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 PYTHONPYCACHEPREFIX=/tmp/s209-nopyc ./environment/.venv/bin/python -B ./scripts/receipt.py ./results/rerun-2.receipt.json.gz -- ./environment/.venv/bin/python -B -X pycache_prefix=/tmp/s209-nopyc ./scripts/run_extension.py ./results/rerun-2"
+ ],
+ "methods_rerun": [
+  "fairest model theta* (Algorithm 1, eps 0.004)",
+  "uniform control (Algorithm 3, Gibbs seed 2, 950 samples)",
+  "17 evaluation seeds"
+ ],
+ "compared": [
+  "results/rerun-1/summary.json:eps",
+  "results/rerun-1/summary.json:base_seed",
+  "results/rerun-1/summary.json:gibbs",
+  "results/rerun-1/summary.json:eval_seeds",
+  "results/rerun-1/summary.json:fairest_flips",
+  "results/rerun-1/summary.json:fairest_disparity",
+  "results/rerun-1/summary.json:fairest_nominal_loss",
+  "results/rerun-1/summary.json:bayes_opt_disparity",
+  "results/rerun-1/summary.json:mean_ratio_opt",
+  "results/rerun-1/summary.json:mean_ratio_unif",
+  "results/rerun-1/summary.json:mean_delta",
+  "results/rerun-1/summary.json:delta_ci95",
+  "results/rerun-1/summary.json:mech_seeds_opt_gt_unif",
+  "results/rerun-1/summary.json:opt_within_eps_seeds",
+  "results/rerun-1/summary.json:rows[0..16] (every field)",
+  "results/rerun-1/progress.jsonl seed rows",
+  "results/rerun-1/progress.jsonl gibbs.samples",
+  "results/rerun-2/summary.json:eps",
+  "results/rerun-2/summary.json:base_seed",
+  "results/rerun-2/summary.json:gibbs",
+  "results/rerun-2/summary.json:eval_seeds",
+  "results/rerun-2/summary.json:fairest_flips",
+  "results/rerun-2/summary.json:fairest_disparity",
+  "results/rerun-2/summary.json:fairest_nominal_loss",
+  "results/rerun-2/summary.json:bayes_opt_disparity",
+  "results/rerun-2/summary.json:mean_ratio_opt",
+  "results/rerun-2/summary.json:mean_ratio_unif",
+  "results/rerun-2/summary.json:mean_delta",
+  "results/rerun-2/summary.json:delta_ci95",
+  "results/rerun-2/summary.json:mech_seeds_opt_gt_unif",
+  "results/rerun-2/summary.json:opt_within_eps_seeds",
+  "results/rerun-2/summary.json:rows[0..16] (every field)",
+  "results/rerun-2/progress.jsonl seed rows",
+  "results/rerun-2/progress.jsonl gibbs.samples"
+ ],
+ "excluded_fields": [
+  "progress.jsonl gibbs.seconds (timing)",
+  "receipt seconds"
+ ],
+ "tolerances": {
+  "mean_delta": "absolute 1e-9 (PROTOCOL.md Rerun tolerance)",
+  "every other summary field and every per-seed row": "exact"
+ },
+ "matched": true,
+ "differences": []
+}

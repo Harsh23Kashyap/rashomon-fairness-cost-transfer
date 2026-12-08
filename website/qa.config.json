@@ -1,0 +1,17 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["be-intentional-ledger"],
+  "steps": [
+    {"name": "inspect seed 5", "actions": [{"select": ["#seed", "5"]}], "expect": [{"text": ["#card-a h3", "seed 5"]}, {"text": ["#card-a", "over budget"]}]},
+    {"name": "compare with seed 8", "actions": [{"select": ["#compare", "8"]}], "expect": [{"text": ["#card-b h3", "seed 8"]}, {"text": ["#compare-line", "seed 8"]}]},
+    {"name": "open methods", "actions": [{"click": "details:nth-of-type(1) summary"}], "expect": [{"visible": "details:nth-of-type(1) p"}]},
+    {"name": "walk seeds and pause", "actions": [{"click": "#play"}, {"wait": 700}, {"click": "#pause"}], "expect": [{"text": ["#playstate", "paused"]}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "colorSchemes": ["dark"],
+  "minTabStops": 6
+}

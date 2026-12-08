@@ -1,0 +1,5 @@
+# Structural numbers, not results
+# 1: the paper's Algorithm 1 and the reference ratio of 1 (cost equals budget)
+1
+# 4.0: licence version, CC BY 4.0
+4.0

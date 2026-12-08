@@ -1,0 +1,170 @@
+{
+ "validator": "validate/validate_extension.py",
+ "inputs": {
+  "results/extension-1/summary.json": "caca16e2ef392edaf49d0ed73f0976eb97b277a8079351a265614bb71c2bf546",
+  "results/extension-1/progress.jsonl": "04c2fda91918011265cdef88bcd1ded76e9f5e38fed30edae8e7154e7c9a56e9",
+  "results/extension-1.receipt.json.gz": "31273690dd48bd2ad36c29e173eb2cb7e73476aececc3a7c7714da80c4358b5c",
+  "PROTOCOL.md": "585148259e24459123f0ae0a1724c6788c41e2ee93cbd5900e54d64a73600510"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "settings match protocol",
+   "ok": true,
+   "detail": "eps 0.004, base 0, gibbs {'sweeps': 10000, 'burn_in': 500, 'thin': 10, 'seed': 2}"
+  },
+  {
+   "name": "row seeds are 1..17 in order, no duplicates",
+   "ok": true,
+   "detail": "seeds [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]"
+  },
+  {
+   "name": "evaluation seeds disjoint from dev slice and base seed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "progress.jsonl seed rows equal summary rows exactly",
+   "ok": true,
+   "detail": "17 progress rows against 17 summary rows"
+  },
+  {
+   "name": "Gibbs sample count",
+   "ok": true,
+   "detail": "expected 950, got [950]"
+  },
+  {
+   "name": "delta = ratio_opt - ratio_unif per seed",
+   "ok": true,
+   "detail": "mismatched seeds []"
+  },
+  {
+   "name": "all per-seed values finite",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "f_disagree within 0..1000",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bayes_opt_s_disparity within [0, 1]",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "mean_ratio_opt recomputed",
+   "ok": true,
+   "detail": "recomputed 1.2760679025924155, reported 1.2760679025924158"
+  },
+  {
+   "name": "mean_ratio_unif recomputed",
+   "ok": true,
+   "detail": "recomputed 1.0299204645367768, reported 1.0299204645367765"
+  },
+  {
+   "name": "mean_delta recomputed",
+   "ok": true,
+   "detail": "recomputed 0.24614743805563896, reported 0.24614743805563896"
+  },
+  {
+   "name": "delta_ci95 recomputed (t 2.12, 16 df)",
+   "ok": true,
+   "detail": "recomputed [0.12228092537935725, 0.37001395073192067], reported [0.12228092537935725, 0.37001395073192067]"
+  },
+  {
+   "name": "mech_seeds_opt_gt_unif recomputed",
+   "ok": true,
+   "detail": "recomputed 17, reported 17"
+  },
+  {
+   "name": "opt_within_eps_seeds recomputed",
+   "ok": true,
+   "detail": "recomputed 15, reported 15"
+  },
+  {
+   "name": "fairest nominal loss within eps",
+   "ok": true,
+   "detail": "0.002422373011199619 against 0.004"
+  },
+  {
+   "name": "fairest disparity not above Bayes-optimal disparity",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "fairest_flips is a positive count within N",
+   "ok": true,
+   "detail": "44"
+  },
+  {
+   "name": "german.data sha256 matches PROTOCOL.md",
+   "ok": true,
+   "detail": "../../cache/datasets/uci/144-statlog-german/german.data"
+  },
+  {
+   "name": "sealed files unchanged since freeze",
+   "ok": true,
+   "detail": "changed []"
+  },
+  {
+   "name": "receipt exit 0 and printed summary equals summary.json",
+   "ok": true,
+   "detail": "returncode 0"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "swap two seed rows (reorder)",
+   "rejected": true
+  },
+  {
+   "name": "change one ratio_opt and its delta (score change)",
+   "rejected": true
+  },
+  {
+   "name": "replace seed 17 with 18 (membership change)",
+   "rejected": true
+  },
+  {
+   "name": "drop one seed row (membership change)",
+   "rejected": true
+  },
+  {
+   "name": "flip one opt_excess_within_eps (label flip)",
+   "rejected": true
+  },
+  {
+   "name": "swap mech_opt and mech_unif in one row (label flip)",
+   "rejected": true
+  },
+  {
+   "name": "edit one progress.jsonl value",
+   "rejected": true
+  }
+ ],
+ "recomputed": {
+  "n_seeds": 17,
+  "primary_endpoint": 0.24614743805563896,
+  "delta_sd": 0.24090316756661243,
+  "half_width": 0.12386651267628171,
+  "delta_ci95": [
+   0.12228092537935725,
+   0.37001395073192067
+  ],
+  "verdict": "INCONCLUSIVE",
+  "mean_ratio_opt": 1.2760679025924155,
+  "mean_ratio_unif": 1.0299204645367768,
+  "mech_seeds_opt_gt_unif": 17,
+  "mechanism_supported": true,
+  "opt_within_eps_seeds": 15,
+  "seeds_nonzero": 17,
+  "seeds_positive": 14,
+  "seeds_negative": 3,
+  "sign_reading_allowed": true
+ },
+ "not_checked": [
+  "p0, p_s, theta* and the 950 Gibbs samples are not saved by the runner, so per-seed ratios are checked for internal identities only, not recomputed from the data."
+ ]
+}

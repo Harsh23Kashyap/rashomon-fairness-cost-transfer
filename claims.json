@@ -1,0 +1,209 @@
+{
+  "claims": [
+    {
+      "id": "C1",
+      "text": "Across 17 re-estimates, the fairest model's cost ratio minus the uniform samples' ratio averaged 0.246, 95% interval 0.122 to 0.370.",
+      "label": "actual local execution",
+      "evidence": [
+        "results/extension-1/summary.json#/mean_delta",
+        "results/extension-1/summary.json#/delta_ci95",
+        "results/extension-validation.json#/recomputed"
+      ],
+      "display_values": [
+        "17",
+        "0.246",
+        "95%",
+        "0.122",
+        "0.370"
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "The interval's half-width is 0.124, above the 0.10 precision floor set before the run, so the primary result is inconclusive.",
+      "label": "separately implemented local validation",
+      "evidence": [
+        "results/extension-validation.json#/recomputed",
+        "PROTOCOL.md"
+      ],
+      "display_values": [
+        "0.124",
+        "0.10"
+      ]
+    },
+    {
+      "id": "C3",
+      "text": "The difference was positive in 14 of 17 seeds and negative in 3.",
+      "label": "actual local execution",
+      "evidence": [
+        "results/extension-1/summary.json#/rows",
+        "results/extension-validation.json#/checks"
+      ],
+      "display_values": [
+        "14",
+        "17",
+        "3"
+      ]
+    },
+    {
+      "id": "C4",
+      "text": "A two-sided binomial p of about 0.013 was computed by hand from these counts, not by the runner.",
+      "label": "authored diagnostic",
+      "evidence": [
+        "results/extension-1/summary.json#/rows"
+      ],
+      "display_values": [
+        "0.013"
+      ]
+    },
+    {
+      "id": "C5",
+      "text": "Mean cost ratio: 1.276 for the fairest model, 1.030 for 950 uniform samples from the same set.",
+      "label": "actual local execution",
+      "evidence": [
+        "results/extension-1/summary.json#/mean_ratio_opt",
+        "results/extension-1/summary.json#/mean_ratio_unif",
+        "results/extension-validation.json#/checks"
+      ],
+      "display_values": [
+        "1.276",
+        "1.030",
+        "950"
+      ]
+    },
+    {
+      "id": "C6",
+      "text": "The fairest model's flipped items gained more weight under re-estimation than the uniform samples' did in 17 of 17 seeds (threshold 13).",
+      "label": "actual local execution",
+      "evidence": [
+        "results/extension-1/summary.json#/mech_seeds_opt_gt_unif"
+      ],
+      "display_values": [
+        "17",
+        "13"
+      ]
+    },
+    {
+      "id": "C7",
+      "text": "The fairest model flips 44 of 1,000 predictions, has PPR disparity 0.0 and nominal loss 0.00242 at epsilon 0.004.",
+      "label": "actual local execution",
+      "evidence": [
+        "results/extension-1/summary.json#/fairest_flips",
+        "results/extension-1/summary.json#/fairest_disparity",
+        "results/extension-1/summary.json#/fairest_nominal_loss"
+      ],
+      "display_values": [
+        "44",
+        "1,000",
+        "0.0",
+        "0.00242",
+        "0.004"
+      ]
+    },
+    {
+      "id": "C8",
+      "text": "Its excess loss stayed within epsilon 0.004 in 15 of 17 seeds.",
+      "label": "actual local execution",
+      "evidence": [
+        "results/extension-1/summary.json#/opt_within_eps_seeds"
+      ],
+      "display_values": [
+        "0.004",
+        "15",
+        "17"
+      ]
+    },
+    {
+      "id": "C9",
+      "text": "Changing only the cross-validation split changed 40 to 67 of 1,000 Bayes-optimal predictions.",
+      "label": "actual local execution",
+      "evidence": [
+        "results/extension-1/summary.json#/rows"
+      ],
+      "display_values": [
+        "40",
+        "67",
+        "1,000"
+      ]
+    },
+    {
+      "id": "C10",
+      "text": "With sex as a model feature, the reimplementation met 6 of 6 baseline tolerance items: accuracy 74.4% (paper 73.7%), Bayes-optimal disparity 0.121 (paper about 0.136).",
+      "label": "actual local execution",
+      "evidence": [
+        "results/baseline-dev-sexfeature/summary.json#/cv_accuracy",
+        "results/baseline-dev-sexfeature/summary.json#/bayes_opt_ppr_disparity",
+        "BASELINE_FIDELITY.md"
+      ],
+      "display_values": [
+        "6",
+        "74.4%",
+        "73.7%",
+        "0.121",
+        "0.136"
+      ]
+    },
+    {
+      "id": "C11",
+      "text": "Without sex as a feature, 2 of 6 items failed (Bayes-optimal disparity 0.026).",
+      "label": "actual local execution",
+      "evidence": [
+        "results/baseline-dev/summary.json",
+        "BASELINE_FIDELITY.md"
+      ],
+      "display_values": [
+        "2",
+        "6",
+        "0.026"
+      ]
+    },
+    {
+      "id": "C12",
+      "text": "An independent validator passed 21 of 21 checks and rejected 7 of 7 planted corruptions.",
+      "label": "separately implemented local validation",
+      "evidence": [
+        "results/extension-validation.json#/checks",
+        "results/extension-validation.json#/corruption_tests"
+      ],
+      "display_values": [
+        "21",
+        "7"
+      ]
+    },
+    {
+      "id": "C13",
+      "text": "Two clean reruns matched the original run on 34 of 34 comparisons.",
+      "label": "clean rerun",
+      "evidence": [
+        "results/rerun.json#/matched",
+        "results/rerun.json#/compared"
+      ],
+      "display_values": [
+        "34"
+      ]
+    },
+    {
+      "id": "C14",
+      "text": "German Credit has 1,000 applicants, 310 of them women.",
+      "label": "actual local execution",
+      "evidence": [
+        "results/baseline-dev-sexfeature/summary.json#/n",
+        "results/baseline-dev-sexfeature/summary.json#/n_female"
+      ],
+      "display_values": [
+        "1,000",
+        "310"
+      ]
+    },
+    {
+      "id": "C15",
+      "text": "Reaching the 0.10 precision floor needs more seeds under a protocol amendment; that run, Adult, Heritage Health, FPR and TPR are unrun.",
+      "label": "unrun",
+      "evidence": [
+        "PROTOCOL.md"
+      ],
+      "display_values": [
+        "0.10"
+      ]
+    }
+  ]
+}

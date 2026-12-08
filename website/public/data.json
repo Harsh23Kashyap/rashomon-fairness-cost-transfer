@@ -1,0 +1,326 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "Across 17 re-estimates, the fairest model's cost ratio minus the uniform samples' ratio averaged 0.246, 95% interval 0.122 to 0.370.",
+   "display_values": [
+    "17",
+    "0.246",
+    "95%",
+    "0.122",
+    "0.370"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "The interval's half-width is 0.124, above the 0.10 precision floor set before the run, so the primary result is inconclusive.",
+   "display_values": [
+    "0.124",
+    "0.10"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "The difference was positive in 14 of 17 seeds and negative in 3.",
+   "display_values": [
+    "14",
+    "17",
+    "3"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "A two-sided binomial p of about 0.013 was computed by hand from these counts, not by the runner.",
+   "display_values": [
+    "0.013"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Mean cost ratio: 1.276 for the fairest model, 1.030 for 950 uniform samples from the same set.",
+   "display_values": [
+    "1.276",
+    "1.030",
+    "950"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "The fairest model's flipped items gained more weight under re-estimation than the uniform samples' did in 17 of 17 seeds (threshold 13).",
+   "display_values": [
+    "17",
+    "13"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "The fairest model flips 44 of 1,000 predictions, has PPR disparity 0.0 and nominal loss 0.00242 at epsilon 0.004.",
+   "display_values": [
+    "44",
+    "1,000",
+    "0.0",
+    "0.00242",
+    "0.004"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "Its excess loss stayed within epsilon 0.004 in 15 of 17 seeds.",
+   "display_values": [
+    "0.004",
+    "15",
+    "17"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "Changing only the cross-validation split changed 40 to 67 of 1,000 Bayes-optimal predictions.",
+   "display_values": [
+    "40",
+    "67",
+    "1,000"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "With sex as a model feature, the reimplementation met 6 of 6 baseline tolerance items: accuracy 74.4% (paper 73.7%), Bayes-optimal disparity 0.121 (paper about 0.136).",
+   "display_values": [
+    "6",
+    "74.4%",
+    "73.7%",
+    "0.121",
+    "0.136"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "Without sex as a feature, 2 of 6 items failed (Bayes-optimal disparity 0.026).",
+   "display_values": [
+    "2",
+    "6",
+    "0.026"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "An independent validator passed 21 of 21 checks and rejected 7 of 7 planted corruptions.",
+   "display_values": [
+    "21",
+    "7"
+   ]
+  },
+  {
+   "id": "C13",
+   "text": "Two clean reruns matched the original run on 34 of 34 comparisons.",
+   "display_values": [
+    "34"
+   ]
+  },
+  {
+   "id": "C14",
+   "text": "German Credit has 1,000 applicants, 310 of them women.",
+   "display_values": [
+    "1,000",
+    "310"
+   ]
+  },
+  {
+   "id": "C15",
+   "text": "Reaching the 0.10 precision floor needs more seeds under a protocol amendment; that run, Adult, Heritage Health, FPR and TPR are unrun.",
+   "display_values": [
+    "0.10"
+   ]
+  }
+ ],
+ "summary": {
+  "eps": 0.004,
+  "fairest_flips": 44,
+  "fairest_disparity": 0.0,
+  "fairest_nominal_loss": 0.002422373011199619,
+  "mean_ratio_opt": 1.2760679025924158,
+  "mean_ratio_unif": 1.0299204645367765,
+  "mean_delta": 0.24614743805563896,
+  "delta_ci95": [
+   0.12228092537935725,
+   0.37001395073192067
+  ],
+  "mech_seeds_opt_gt_unif": 17,
+  "opt_within_eps_seeds": 15
+ },
+ "seeds": [
+  {
+   "seed": 1,
+   "ratio_opt": 1.439771131475299,
+   "ratio_unif": 1.1337961157648229,
+   "delta": 0.30597501571047614,
+   "mech_opt_dw": 0.08084186177273418,
+   "mech_unif_dw": 0.052734676622081186,
+   "opt_excess_within_eps": true,
+   "f_disagree": 56
+  },
+  {
+   "seed": 2,
+   "ratio_opt": 1.511833943482437,
+   "ratio_unif": 1.0012366009296214,
+   "delta": 0.5105973425528156,
+   "mech_opt_dw": 0.07688789472313051,
+   "mech_unif_dw": 0.04962815587665872,
+   "opt_excess_within_eps": true,
+   "f_disagree": 51
+  },
+  {
+   "seed": 3,
+   "ratio_opt": 1.4299916947925775,
+   "ratio_unif": 1.2247961993510355,
+   "delta": 0.20519549544154203,
+   "mech_opt_dw": 0.07062110460400714,
+   "mech_unif_dw": 0.05712642210127502,
+   "opt_excess_within_eps": true,
+   "f_disagree": 55
+  },
+  {
+   "seed": 4,
+   "ratio_opt": 1.2920947419061506,
+   "ratio_unif": 0.9597719496794916,
+   "delta": 0.33232279222665895,
+   "mech_opt_dw": 0.07036556664465793,
+   "mech_unif_dw": 0.05595071016154109,
+   "opt_excess_within_eps": true,
+   "f_disagree": 54
+  },
+  {
+   "seed": 5,
+   "ratio_opt": 2.087532657028989,
+   "ratio_unif": 1.1871861410263214,
+   "delta": 0.9003465160026676,
+   "mech_opt_dw": 0.08763037258773577,
+   "mech_unif_dw": 0.054704494605772966,
+   "opt_excess_within_eps": false,
+   "f_disagree": 40
+  },
+  {
+   "seed": 6,
+   "ratio_opt": 0.8493496638603468,
+   "ratio_unif": 0.8614342681960606,
+   "delta": -0.012084604335713789,
+   "mech_opt_dw": 0.06687463274060236,
+   "mech_unif_dw": 0.046030024889918315,
+   "opt_excess_within_eps": true,
+   "f_disagree": 67
+  },
+  {
+   "seed": 7,
+   "ratio_opt": 1.2480576024192234,
+   "ratio_unif": 0.9945340084620734,
+   "delta": 0.25352359395714996,
+   "mech_opt_dw": 0.06235209294614763,
+   "mech_unif_dw": 0.04260433124759017,
+   "opt_excess_within_eps": true,
+   "f_disagree": 49
+  },
+  {
+   "seed": 8,
+   "ratio_opt": 1.6927383958418525,
+   "ratio_unif": 1.2080481582447289,
+   "delta": 0.4846902375971236,
+   "mech_opt_dw": 0.08529962845767086,
+   "mech_unif_dw": 0.05890917283119548,
+   "opt_excess_within_eps": false,
+   "f_disagree": 43
+  },
+  {
+   "seed": 9,
+   "ratio_opt": 1.1619432853803293,
+   "ratio_unif": 1.0629252298893164,
+   "delta": 0.09901805549101295,
+   "mech_opt_dw": 0.06921771198526881,
+   "mech_unif_dw": 0.05328703991083014,
+   "opt_excess_within_eps": true,
+   "f_disagree": 52
+  },
+  {
+   "seed": 10,
+   "ratio_opt": 0.9293858328351909,
+   "ratio_unif": 0.9688538876786927,
+   "delta": -0.0394680548435018,
+   "mech_opt_dw": 0.06360496340752456,
+   "mech_unif_dw": 0.05485089652314073,
+   "opt_excess_within_eps": true,
+   "f_disagree": 53
+  },
+  {
+   "seed": 11,
+   "ratio_opt": 1.0268261109761254,
+   "ratio_unif": 0.9249127093682453,
+   "delta": 0.1019134016078801,
+   "mech_opt_dw": 0.06134761319874273,
+   "mech_unif_dw": 0.040817998896601274,
+   "opt_excess_within_eps": true,
+   "f_disagree": 61
+  },
+  {
+   "seed": 12,
+   "ratio_opt": 1.2672076123843217,
+   "ratio_unif": 0.8600869099041164,
+   "delta": 0.40712070248020527,
+   "mech_opt_dw": 0.058595884031153206,
+   "mech_unif_dw": 0.051452177397306356,
+   "opt_excess_within_eps": true,
+   "f_disagree": 59
+  },
+  {
+   "seed": 13,
+   "ratio_opt": 1.2256773165949637,
+   "ratio_unif": 1.041658461328639,
+   "delta": 0.18401885526632467,
+   "mech_opt_dw": 0.06938203317596457,
+   "mech_unif_dw": 0.062427260225499236,
+   "opt_excess_within_eps": true,
+   "f_disagree": 57
+  },
+  {
+   "seed": 14,
+   "ratio_opt": 1.1870359233906032,
+   "ratio_unif": 1.0573700382786302,
+   "delta": 0.12966588511197297,
+   "mech_opt_dw": 0.05926502908000397,
+   "mech_unif_dw": 0.0567966822368794,
+   "opt_excess_within_eps": true,
+   "f_disagree": 53
+  },
+  {
+   "seed": 15,
+   "ratio_opt": 1.1139521049093486,
+   "ratio_unif": 1.0171560869813197,
+   "delta": 0.09679601792802894,
+   "mech_opt_dw": 0.05794078427954006,
+   "mech_unif_dw": 0.0499050074367109,
+   "opt_excess_within_eps": true,
+   "f_disagree": 61
+  },
+  {
+   "seed": 16,
+   "ratio_opt": 0.8030780515265258,
+   "ratio_unif": 0.8762290058065646,
+   "delta": -0.07315095428003882,
+   "mech_opt_dw": 0.07924935603595196,
+   "mech_unif_dw": 0.05590316611926979,
+   "opt_excess_within_eps": true,
+   "f_disagree": 61
+  },
+  {
+   "seed": 17,
+   "ratio_opt": 1.4266782752667808,
+   "ratio_unif": 1.128652126235523,
+   "delta": 0.2980261490312579,
+   "mech_opt_dw": 0.08050459253209413,
+   "mech_unif_dw": 0.06254754195308898,
+   "opt_excess_within_eps": true,
+   "f_disagree": 55
+  }
+ ],
+ "summary_sha256": "caca16e2ef392edaf49d0ed73f0976eb97b277a8079351a265614bb71c2bf546",
+ "data_sha256": "2b9e3278f0355cd7512f6a70e0a2192cf52fd9e98e597df8d4aace22527a8b07"
+}

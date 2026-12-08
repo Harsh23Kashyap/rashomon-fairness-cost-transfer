@@ -1,0 +1,54 @@
+{
+ "sex_feature": true,
+ "n": 1000,
+ "n_female": 310,
+ "n_male": 690,
+ "high_risk_rate_female": 0.35161290322580646,
+ "high_risk_rate_male": 0.2768115942028985,
+ "cv_accuracy": 0.744,
+ "bayes_opt_ppr_disparity": 0.12061711079943899,
+ "gibbs": {
+  "sweeps": 2000,
+  "burn_in": 200,
+  "thin": 10,
+  "seed": 0
+ },
+ "per_eps": [
+  {
+   "eps": 0.002,
+   "optimal_disparity": 0.007760635811126709,
+   "optimal_loss": 0.001999751034727615,
+   "optimal_flips": 46,
+   "uniform_n": 180,
+   "uniform_mean": 0.11099761051373953,
+   "uniform_p2_5": 0.09061827956989246,
+   "uniform_p97_5": 0.13110565684899486,
+   "uniform_mean_flips": 35.394444444444446,
+   "seconds": 0.61
+  },
+  {
+   "eps": 0.004,
+   "optimal_disparity": 0.0,
+   "optimal_loss": 0.002422373011199619,
+   "optimal_flips": 44,
+   "uniform_n": 180,
+   "uniform_mean": 0.1064734299516908,
+   "uniform_p2_5": 0.08152290790088824,
+   "uniform_p97_5": 0.13286582515194018,
+   "uniform_mean_flips": 50.666666666666664,
+   "seconds": 0.67
+  },
+  {
+   "eps": 0.01,
+   "optimal_disparity": 0.0,
+   "optimal_loss": 0.00885400374690699,
+   "optimal_flips": 82,
+   "uniform_n": 180,
+   "uniform_mean": 0.098172822191055,
+   "uniform_p2_5": 0.07067438055165966,
+   "uniform_p97_5": 0.1304336138382422,
+   "uniform_mean_flips": 78.39444444444445,
+   "seconds": 0.43
+  }
+ ]
+}

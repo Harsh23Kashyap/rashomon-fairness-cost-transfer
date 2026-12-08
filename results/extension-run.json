@@ -1,0 +1,13 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- ./environment/.venv/bin/python ./scripts/receipt.py ./results/extension-1.receipt.json.gz -- ./environment/.venv/bin/python ./scripts/run_extension.py ./results/extension-1",
+ "started": "2026-12-05T16:59:37+0530",
+ "finished": "2026-12-05T17:01:41+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/extension-1/summary.json",
+  "results/extension-1/progress.jsonl",
+  "results/extension-1.receipt.json.gz"
+ ],
+ "receipts": 1
+}

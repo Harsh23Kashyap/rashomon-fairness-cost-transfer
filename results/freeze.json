@@ -1,0 +1,13 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-05T16:58:48+0530",
+ "files": {
+  "PROTOCOL.md": "585148259e24459123f0ae0a1724c6788c41e2ee93cbd5900e54d64a73600510",
+  "environment/pyproject.toml": "508e9a14ac6e0c38b79e8a499a3f75c6c2bfc44e5433afe4cdfd5815a0c97034",
+  "environment/uv.lock": "fc5cd4feebc4c20ff0b103bc3141501e91762ddcc3dabb4721d19e017c40b879",
+  "scripts/receipt.py": "e82b9d85ac73cd82e071c2cac6fe8ea72ad1ae52599f27874fdda5e4b1a5295f",
+  "scripts/run_extension.py": "ca03fa30cd4239b08026e1fa58f99ff82a2f69f66a75e66c2786646b5d9b8920",
+  "src/rashomon.py": "1def9cceb244a56e4759ef08e3ca4a9606d9d2c1f31817f5eed6df564d3968d5",
+  "tests/test_rashomon.py": "568401f5cc931a87471396934d0f46ef377ba9b3dc479881e3241c4e57620614"
+ }
+}

@@ -1,0 +1,75 @@
+{
+  "paper": {
+    "title": "Be Intentional About Fairness!: Fairness, Size, and Multiplicity in the Rashomon Set",
+    "version": "arXiv 2501.15634v1",
+    "url": "https://arxiv.org/abs/2501.15634",
+    "pdf_sha256": "1ed70cd88223b52a07f28f2c600b95e93e1a8d29c689d97b9036eabcfb87b483"
+  },
+  "depth": "express",
+  "sections_read": [
+    "Abstract",
+    "1 Introduction",
+    "3 Preliminaries and Notation",
+    "4 The Importance of Intentional Fairness (4.1 to 4.4)",
+    "7 Conclusion",
+    "A.1 Optimizing for statistical parity (Algorithm 1)",
+    "B Gibbs sampling algorithm (Algorithm 3)",
+    "D Description of benchmark datasets",
+    "E captions of FPR and TPR figures"
+  ],
+  "pages_total": 34,
+  "pages_read": 14,
+  "pages_skimmed": 20,
+  "pages_read_list": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    14,
+    16,
+    17,
+    20,
+    29
+  ],
+  "figures_total": 16,
+  "figures_inspected": [
+    "Figure 1: PPR disparity vs epsilon for German, Adult, Health (inspected as images from the source bundle)"
+  ],
+  "code": {
+    "repo": "none released",
+    "commit": "",
+    "license": "",
+    "files_read": []
+  },
+  "excluded": [
+    {
+      "path": "Section 5 flip probabilities and Section 6 Rashomon set size",
+      "reason": "not the reproduced result; skimmed"
+    },
+    {
+      "path": "Appendix C proofs",
+      "reason": "theory not reproduced at express depth; skimmed"
+    },
+    {
+      "path": "Heritage Health experiments",
+      "reason": "dataset needs competition data and a feature-generation script; out of scope"
+    },
+    {
+      "path": "Appendix F XGBoost robustness",
+      "reason": "secondary; skimmed"
+    }
+  ],
+  "open_questions": [
+    "Adult N = 46,443 does not match the common 48,842 total or 45,222 complete-case counts; the paper does not say which rows were dropped.",
+    "The paper used a Kaggle preprocessed German Credit file; how gender was derived from the UCI personal-status attribute is not stated.",
+    "Logistic regression settings for the Bayes-optimal estimate (penalty, solver) are not given beyond matching typical accuracies (73.7% German, 84.4% Adult).",
+    "Figure 1 values are read off plots; the paper gives no table of exact disparities."
+  ],
+  "figures_total_note": "count of uncommented figure environments in the arXiv v1 LaTeX source; some may sit inside \\ignore blocks",
+  "tables_total": 0
+}

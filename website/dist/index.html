@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Does the fairest Rashomon model cost what its budget says</title>
+  <meta name="description" content="An independent reading of Be Intentional About Fairness on German Credit, with a measured extension that re-scores the fairest model under re-estimated probabilities.">
+  <script type="module" crossorigin src="/rashomon-fairness-cost-transfer/assets/main-iU4yIA1O.js"></script>
+  <link rel="stylesheet" crossorigin href="/rashomon-fairness-cost-transfer/assets/main-DeRayGv5.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="file-label">Loan file reading · German Credit</p>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" class="error" hidden>
+      <p>The saved results could not be loaded. The file may be missing or damaged, or the server may be busy.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <section class="lead" aria-labelledby="question">
+        <div class="lead-paper">
+          <h1 id="question">If you pick the fairest model from a set of near-equal models, does it cost what its budget says?</h1>
+          <p class="lede">A Rashomon set holds every model whose loss sits within a small budget, epsilon, of the best one. The paper shows that on German Credit you can search that set on purpose and find a model with no gap in positive prediction rate between women and men.</p>
+          <h2 class="kicker">The paper on German Credit, epsilon 0.004</h2>
+          <p>The paper's knapsack search (its Algorithm 1) reaches PPR disparity 0.0 inside the budget, while models drawn uniformly from the same set keep most of the original gap. Our reimplementation found the same: the fairest model flips 44 of 1,000 predictions, has PPR disparity 0.0 and nominal loss 0.00242 at epsilon 0.004.</p>
+        </div>
+        <div class="lead-ours">
+          <h2 class="kicker">Our extension: 17 re-estimates of the probabilities, epsilon 0.004</h2>
+          <p class="finding"><span class="stamp" aria-hidden="true"></span>Across 17 re-estimates, the fairest model's cost ratio minus the uniform samples' ratio averaged <strong class="fig">0.246</strong>, 95% interval 0.122 to 0.370.</p>
+          <p>The interval's half-width is 0.124, above the 0.10 precision floor set before the run, so the primary result is inconclusive.</p>
+          <p class="control">Control: mean cost ratio 1.276 for the fairest model, 1.030 for 950 uniform samples from the same set. A ratio of 1 means the model costs what it was budgeted to cost.</p>
+          <div class="example" id="example" aria-live="polite"></div>
+          <p><a class="action" href="#ledger-app">Open the seed ledger</a></p>
+        </div>
+      </section>
+
+      <section class="chart-section" aria-labelledby="chart-title">
+        <h2 id="chart-title">Cost ratio per re-estimate, fairest model against uniform samples (German Credit, epsilon 0.004)</h2>
+        <p class="note">Each row is one of 17 fold-split seeds used to re-estimate the probabilities. The vermilion bar is the fairest model, the graphite ring is the mean over 950 uniform samples. The dashed line is a ratio of 1.</p>
+        <div class="scroll-region" role="region" aria-label="Seed ledger chart" tabindex="0">
+          <svg id="chart" role="img" aria-labelledby="chart-title chart-desc"><desc id="chart-desc">Paired marks for 17 seeds on a cost-ratio rule; values match the table in the application below.</desc></svg>
+        </div>
+        <p class="legend"><span class="key key-opt" aria-hidden="true"></span>Fairest model <span class="key key-unif" aria-hidden="true"></span>Uniform samples</p>
+      </section>
+
+      <section id="ledger-app" class="app-section" aria-labelledby="app-title">
+        <h2 id="app-title">Seed ledger: inspect one re-estimate, compare it with another, export the record</h2>
+        <div class="controls">
+          <label>Seed to inspect <select id="seed"></select></label>
+          <label>Compare with <select id="compare"></select></label>
+          <div class="play">
+            <button id="play" type="button">Walk all seeds</button>
+            <button id="pause" type="button">Pause</button>
+            <span id="playstate" class="muted" aria-live="polite">paused</span>
+          </div>
+        </div>
+        <div class="stack-grid cards">
+          <article class="card" id="card-a" aria-live="polite"></article>
+          <article class="card" id="card-b" aria-live="polite"></article>
+        </div>
+        <p id="compare-line" class="compare-line" aria-live="polite"></p>
+        <p><button id="export" type="button">Export this comparison</button> <span class="muted">A JSON record with the data hash and claim ids. The bundled checker <code>tools/check_export.py</code> recomputes it from the published data.</span></p>
+      </section>
+
+      <section class="disclosures" aria-label="Details">
+        <details>
+          <summary>What the paper set out to do and its method</summary>
+          <p>Dai, Ravishankar, Yuan, Neill and Black ask how fairness varies across a Rashomon set, and argue for searching it on purpose rather than sampling from it. Every model in the set is a set of flipped predictions relative to the Bayes-optimal classifier built from estimated probabilities p. Flipping an item costs a loss proportional to |2p minus 1|, and the set allows flips up to a total of epsilon. Algorithm 1 treats the search for the fairest model as a knapsack: it picks the cheapest flips that close the PPR gap. Algorithm 3 is a Gibbs sampler that draws models uniformly from the same set, which is the comparison the paper uses.</p>
+        </details>
+        <details>
+          <summary>What we reproduced on German Credit and how close we came</summary>
+          <p>No code was released, so both algorithms were reimplemented with numpy and scikit-learn. German Credit has 1,000 applicants, 310 of them women. With sex as a model feature, the reimplementation met 6 of 6 baseline tolerance items: accuracy 74.4% (paper 73.7%), Bayes-optimal disparity 0.121 (paper about 0.136). Without sex as a feature, 2 of 6 items failed (Bayes-optimal disparity 0.026). That the paper used sex as a feature is our inference from its numbers.</p>
+        </details>
+        <details>
+          <summary>What we extended and measured: re-estimated probabilities</summary>
+          <p>The paper scores every model against one fixed estimate of p. We kept the fairest model found at epsilon 0.004 and re-scored it against 17 fresh estimates of p, each from a different cross-validation split. Changing only the cross-validation split changed 40 to 67 of 1,000 Bayes-optimal predictions. The fairest model's flipped items gained more weight under re-estimation than the uniform samples' did in 17 of 17 seeds (threshold 13). Its excess loss stayed within epsilon 0.004 in 15 of 17 seeds. The difference was positive in 14 of 17 seeds and negative in 3. A two-sided binomial p of about 0.013 was computed by hand from these counts, not by the runner.</p>
+          <p>This is a difference in setup from the paper, not a contradiction of any number it reports.</p>
+        </details>
+        <details>
+          <summary>What the application does</summary>
+          <p>It loads the 17 seed rows from the validated run, shows each seed's cost ratios, the weight change of the flipped items and whether the model stayed within budget, compares two seeds side by side and exports the comparison with the data hash. It runs no model in the browser.</p>
+        </details>
+        <details>
+          <summary>Methods and limits</summary>
+          <p>One dataset, one fairness metric (PPR), one epsilon, one estimator family (L2 logistic regression), and re-estimation only by changing the fold split. Reaching the 0.10 precision floor needs more seeds under a protocol amendment; that run, Adult, Heritage Health, FPR and TPR are unrun.</p>
+        </details>
+        <details>
+          <summary>Evidence</summary>
+          <p>An independent validator passed 21 of 21 checks and rejected 7 of 7 planted corruptions. Two clean reruns matched the original run on 34 of 34 comparisons. The runner does not save the probability estimates or the Gibbs samples, so per-seed ratios were checked for internal identities, not recomputed from the data.</p>
+        </details>
+        <details>
+          <summary>Sources and licences</summary>
+          <p>Paper: Gordon Dai, Pavan Ravishankar, Rachel Yuan, Daniel B. Neill and Emily Black, "Be Intentional About Fairness!: Fairness, Size, and Multiplicity in the Rashomon Set", EAAMO, <a href="https://arxiv.org/abs/2501.15634">arXiv abstract page</a>, CC BY 4.0. Data: <a href="https://archive.ics.uci.edu/dataset/144/statlog+german+credit+data">UCI Statlog German Credit</a>, CC BY 4.0. Design review checklist: Unslop by Damir Sokolovsky, CC BY 4.0.</p>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of "Be Intentional About Fairness!: Fairness, Size, and Multiplicity in the Rashomon Set"; not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/rashomon-fairness-cost-transfer">Source and supplied research evidence</a></p></body>
+</html>
