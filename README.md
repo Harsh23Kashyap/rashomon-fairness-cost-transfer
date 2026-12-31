@@ -1,5 +1,7 @@
 # Accuracy cost of the fairest Rashomon-set model under a re-estimated p
 
+[Study website](https://harsh23kashyap.github.io/rashomon-fairness-cost-transfer/)
+
 An independent reproduction and extension of Dai, Ravishankar, Yuan, Neill and Black, "Be Intentional About Fairness!: Fairness, Size, and Multiplicity in the Rashomon Set" (arXiv 2501.15634v1, EAAMO 2025), on UCI Statlog German Credit (1,000 applicants, 310 of them women).
 
 ## The question
