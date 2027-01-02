@@ -16,6 +16,7 @@
   }
 }
 </style>
+<style>.opening-jump{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:0.2em}</style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -32,6 +33,7 @@
       <section class="lead" aria-labelledby="question">
         <div class="lead-paper">
           <h1 id="question">If you pick the fairest model from a set of near-equal models, does it cost what its budget says?</h1>
+          <p><a class="action opening-jump" href="#ledger-app">Open the seed ledger</a></p>
           <p class="lede">A Rashomon set holds every model whose loss sits within a small budget, epsilon, of the best one. The paper shows that on German Credit you can search that set on purpose and find a model with no gap in positive prediction rate between women and men.</p>
           <h2 class="kicker">The paper on German Credit, epsilon 0.004</h2>
           <p>The paper's knapsack search (its Algorithm 1) reaches PPR disparity 0.0 inside the budget, while models drawn uniformly from the same set keep most of the original gap. Our reimplementation found the same: the fairest model flips 44 of 1,000 predictions, has PPR disparity 0.0 and nominal loss 0.00242 at epsilon 0.004.</p>
@@ -42,7 +44,6 @@
           <p>The interval's half-width is 0.124, above the 0.10 precision floor set before the run, so the primary result is inconclusive.</p>
           <p class="control">Control: mean cost ratio 1.276 for the fairest model, 1.030 for 950 uniform samples from the same set. A ratio of 1 means the model costs what it was budgeted to cost.</p>
           <div class="example" id="example" aria-live="polite"></div>
-          <p><a class="action" href="#ledger-app">Open the seed ledger</a></p>
         </div>
       </section>
 
@@ -55,7 +56,7 @@
         <p class="legend"><span class="key key-opt" aria-hidden="true"></span>Fairest model <span class="key key-unif" aria-hidden="true"></span>Uniform samples</p>
       </section>
 
-      <section id="ledger-app" class="app-section" aria-labelledby="app-title">
+      <section id="ledger-app" tabindex="-1" class="app-section" aria-labelledby="app-title">
         <h2 id="app-title">Seed ledger: inspect one re-estimate, compare it with another, export the record</h2>
         <div class="controls">
           <div class="selector-field"><label for="seed">Seed to inspect</label><select id="seed"></select></div>
